@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hacker Escape Room</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div id="matrix"></div>
+
+<header>
+
+<h1>HACKER ESCAPE ROOM</h1>
+
+<p>Complete every Cyber Security Challenge before time runs out.</p>
+
+</header>
+
+<div class="topBar">
+
+<div>
+⏳ Time Left
+<h2 id="timer">05:00</h2>
+</div>
+
+<div>
+⭐ Score
+<h2 id="score">0</h2>
+</div>
+
+<div>
+🚪 Current Room
+<h2 id="roomNumber">1 / 5</h2>
+</div>
+
+</div>
+
+<div class="progress">
+
+<div id="progressBar"></div>
+
+</div>
+
+<div id="gameContainer">
+
+<!-- ROOM 1 -->
+<section class="room active" id="room1">
+
+<h2>🔐 Room 1 : Password Vault</h2>
+
+<p id="passwordHint"></p>
+
+<input
+type="text"
+id="passwordInput"
+placeholder="Enter Password">
+
+<button onclick="checkPassword()">
+Unlock Vault
+</button>
+
+<p id="room1Attempts">
+Attempts Left : 5 / 5
+</p>
+
+<p id="passwordMessage"></p>
+
+</section>
+
+
+
+<!-- ROOM 2 -->
+<section class="room" id="room2">
+
+<h2>📧 Room 2 : Phishing Investigation</h2>
+
+<p id="emailQuestion">
+Which email looks suspicious?
+</p>
+
+<div class="mail" onclick="checkEmail(1)" id="mail1">
+support@amazon.com
+</div>
+
+<div class="mail" onclick="checkEmail(2)" id="mail2">
+secure-login@amaz0n-security.xyz
+</div>
+
+<div class="mail" onclick="checkEmail(3)" id="mail3">
+hello@gmail.com
+</div>
+
+<p id="room2Attempts">
+Attempts Left : 2 / 2
+</p>
+
+<p id="emailMessage"></p>
+
+</section>
+
+
+<!-- ROOM 3 -->
+ <section class="room" id="room3">
+
+<h2>🔑 Room 3 : Caesar Cipher</h2>
+
+<p>
+Decode this encrypted word.
+</p>
+
+<h3 id="cipherText">
+KHOOR
+</h3>
+
+<input
+type="text"
+id="cipherInput"
+placeholder="Decoded Word">
+
+<button onclick="checkCipher()">
+Submit
+</button>
+
+<p id="room3Attempts">
+Attempts Left : 5 / 5
+</p>
+
+<p id="cipherMessage"></p>
+
+</section>
+
+<!-- ROOM 4 -->
+<section class="room" id="room4">
+
+<h2>💻 Room 4 : SQL Injection</h2>
+
+<p id="sqlQuestion">
+Which input is an SQL Injection attack?
+</p>
+
+<button onclick="checkSQL(1)" id="sql1">
+admin123
+</button>
+
+<button onclick="checkSQL(2)" id="sql2">
+' OR '1'='1
+</button>
+
+<button onclick="checkSQL(3)" id="sql3">
+password2026
+</button>
+
+<p id="room4Attempts">
+Attempts Left : 2 / 2
+</p>
+
+<p id="sqlMessage"></p>
+
+</section>
+
+<!-- ROOM 5 -->
+<section class="room" id="room5">
+
+<h2>🏆 Final Firewall Quiz</h2>
+
+<p id="quizQuestion">
+Which protocol encrypts websites?
+</p>
+
+<button onclick="checkQuiz(1)" id="quiz1">
+HTTP
+</button>
+
+<button onclick="checkQuiz(2)" id="quiz2">
+HTTPS
+</button>
+
+<button onclick="checkQuiz(3)" id="quiz3">
+FTP
+</button>
+
+<p id="room5Attempts">
+Attempts Left : 2 / 2
+</p>
+
+<p id="quizMessage"></p>
+
+</section>
+<section class="room" id="winner">
+
+<h1>🎉 YOU ESCAPED!</h1>
+
+<h2 id="finalScore"></h2>
+
+<h3 id="playerRank"></h3>
+
+<p>
+
+Congratulations!
+
+You completed all Cyber Security challenges.
+
+</p>
+
+<button onclick="restartGame()">
+
+Play Again
+
+</button>
+
+</section>
+
+
+</div>
+<div id="certificate" style="display:none;">
+
+    <div id="certBox">
+
+        <h1>🎓 CYBER SECURITY CERTIFICATE</h1>
+
+        <p>This is to certify that</p>
+
+        <h2 id="certName">Player</h2>
+
+        <p>has successfully completed</p>
+
+        <h3>Hacker Escape Room Challenge</h3>
+
+        <p>Final Score: <span id="certScore"></span></p>
+
+        <p>Rank: <span id="certRank"></span></p>
+
+        <p>🏆 Certified Cyber Defender</p>
+
+    </div>
+
+</div>
+
+<button id="downloadCert" onclick="downloadCertificate()" style="display:none;">
+Download Certificate
+</button>
+<footer>
+
+Made with ❤️ using HTML CSS & JavaScript
+
+</footer>
+
+
+
+    </div>
+
+</div>
+
+<button id="downloadCert" onclick="downloadCertificate()" style="display:none;">
+Download Certificate
+</button>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script src="script.js"></script>
+</body>
+
+</html>
